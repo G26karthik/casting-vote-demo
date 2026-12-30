@@ -25,6 +25,8 @@ def cancel(db, seats):
             db.execute("insert into offers values (?, ?)", (name, size))
             db.execute("delete from waitlist where id=?", (row,))
             free -= size
+        else:
+            break
     db.execute("update seats set free = ?", (free,))
 
 
