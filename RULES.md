@@ -1,0 +1,2 @@
+- Never seat more people than there are free seats.
+- A party is never split.
