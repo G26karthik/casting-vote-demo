@@ -26,6 +26,11 @@ def cancel(db, seats):
         db.execute("insert into offers values (?, ?)", (name, size))
         db.execute("delete from waitlist where id=?", (row,))
         free -= size
+    solo = db.execute("select id, name from waitlist where size = 1 order by id").fetchone()
+    if free == 1 and solo:  # do not leave a single seat empty
+        db.execute("insert into offers values (?, 1)", (solo[1],))
+        db.execute("delete from waitlist where id=?", (solo[0],))
+        free = 0
     db.execute("update seats set free = ?", (free,))
 
 
