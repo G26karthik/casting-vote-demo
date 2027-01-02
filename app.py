@@ -21,12 +21,12 @@ def cancel(db, seats):
     db.execute("update seats set free = free + ?", (seats,))
     free = db.execute("select free from seats").fetchone()[0]
     for row, name, size in db.execute("select id, name, size from waitlist order by id").fetchall():
+        if size > free and not db.execute("select 1 from offers").fetchone():
+            break
         if size <= free:
             db.execute("insert into offers values (?, ?)", (name, size))
             db.execute("delete from waitlist where id=?", (row,))
             free -= size
-        else:
-            break
     db.execute("update seats set free = ?", (free,))
 
 
